@@ -269,26 +269,26 @@ type Story = { place: string; head: string };
 
 const STORIES: Story[] = [
   // Africa
-  { place: 'DAKAR', head: 'SENEGAL RECLAIMS AFCON TITLE AS CAS OVERTURNS RULING' },
+  { place: 'DAKAR', head: 'SENEGAL RECLAIMS AFCON TITLE, CAS OVERTURNS CALL' },
   { place: 'KINSHASA', head: 'CONGO EBOLA PASSES 12,000 CASES; DEATHS NEAR 5,900' },
   { place: 'KHARTOUM', head: 'SUDAN DRONE STRIKES KILL 19 IN BLUE NILE' },
-  { place: 'BAYELSA', head: '24 DEAD AS BOAT OF MOURNERS CAPSIZES IN NIGERIA' },
+  { place: 'BAYELSA', head: 'BOAT CAPSIZE KILLS 24 MOURNERS IN NIGERIA' },
   { place: 'JUBA', head: "24 CIVILIANS KILLED IN SOUTH SUDAN'S WARRAP STATE" },
   // Asia
-  { place: 'TAIPEI', head: 'KMT WINS TAIWAN LOCAL POLLS; NUCLEAR VOTE PASSES 62%' },
+  { place: 'TAIPEI', head: 'KMT WINS TAIWAN POLLS; NUCLEAR VOTE PASSES 62%' },
   { place: 'HORMUZ', head: 'TWO MORE TANKERS HIT MINES AND BURN NEAR HORMUZ' },
   { place: 'KUWAIT', head: 'IRAN DRONE DEBRIS KILLS TWO ITALIAN TECHNICIANS' },
   { place: 'GAZA CITY', head: 'FUNERALS FOR TWO MSF WATCHMEN KILLED AT CLINIC' },
-  { place: 'KUNAR', head: 'SCHOOL BLAST KILLS 10, WOUNDS 110, MOSTLY CHILDREN' },
+  { place: 'KUNAR', head: 'SCHOOL BLAST KILLS 10, WOUNDS 110' },
   { place: 'JERUSALEM', head: 'NETANYAHU OFFERS EISENKOT PM-FIRST UNITY DEAL' },
   { place: 'RIYADH', head: 'SAUDI INTERCEPTS HOUTHI MISSILES ON RIYADH' },
   { place: 'MYANMAR', head: 'MYANMAR AIRSTRIKES KILL 35+ CIVILIANS' },
-  { place: 'LAHORE', head: 'LAHORE TOPS WORLD POLLUTION LIST AS AQI PASSES 500' },
+  { place: 'LAHORE', head: 'LAHORE TOPS POLLUTION LIST AS AQI HITS 500' },
   { place: 'NEW DELHI', head: "DMK BACKS DELIMITATION BILL; 97 MPS' SEATS CHANGE" },
   { place: 'GULF', head: 'IRAN COMMANDOS RECAPTURE TWO OIL TANKERS' },
   // Europe
   { place: 'MADRID', head: 'SPAIN VOTES TODAY IN SNAP ELECTION' },
-  { place: 'KYIV', head: 'ZELENSKY CONFIRMS SEA-DRONE SINKING OF RUSSIAN SHIP' },
+  { place: 'KYIV', head: 'ZELENSKY CONFIRMS SEA-DRONE SANK SHIP' },
   { place: 'KYIV', head: "UKRAINE'S DEEP STRIKES GROW ACROSS RUSSIA" },
   { place: 'PARIS', head: "FAR-RIGHT VIGILANTES INFLAME FRANCE'S UNREST" },
   { place: 'BOLOGNA', head: 'ALCARAZ POWERS SPAIN INTO DAVIS CUP FINAL' },
@@ -296,10 +296,10 @@ const STORIES: Story[] = [
   { place: 'BRUSSELS', head: 'EU BUDGET SUMMIT COLLAPSES AS GERMANY WALKS OUT' },
   // North America
   { place: 'CALIFORNIA', head: '5.0 QUAKE RATTLES LOS ANGELES; SMOKE AT REFINERY' },
-  { place: 'NEW YORK', head: "MACY'S 100TH PARADE MARCHES A DAY LATE AFTER STORM" },
+  { place: 'NEW YORK', head: "MACY'S 100TH PARADE MARCHES A DAY LATE" },
   { place: 'WASHINGTON', head: 'HACKERS BREACH US AIR FORCE CLOUD ONE SYSTEM' },
   { place: 'WASHINGTON', head: 'HOUSE REVOLT: MASSIE FORCES EPSTEIN FILES VOTE' },
-  { place: 'OTTAWA', head: '290,000 CANADIANS SIGN PETITION TO REMOVE US ENVOY' },
+  { place: 'OTTAWA', head: '290,000 PETITION TO REMOVE US ENVOY' },
   { place: 'IOWA', head: 'IOWA BLAST: NO LEAD FOUND IN DRINKING WATER' },
   // South America
   { place: 'BRASILIA', head: 'BRAZILIANS DUPED INTO FIGHTING FOR RUSSIA' },
@@ -408,19 +408,19 @@ const CONTINENTS: Array<Array<[number, number]>> = [
 const DOTS: Array<[number, number, number, number, number]> = [
   [-17, 15, 1, 7, -4],
   [15, -4, 2, 7, -4],
-  [32, 15, 3, 7, -4],
+  [32, 15, 3, 7, -11],
   [7, 9, 4, -15, 7],
-  [31, 7, 5, 7, 7],
+  [31, 7, 5, 7, 8],
   [121, 24, 6, 7, -4],
-  [56, 26, 7, 7, -10],
-  [48, 29, 8, -16, -4],
-  [34, 31, 9, 7, -4],
-  [71, 35, 10, -4, -11],
+  [56, 26, 7, 7, -4],
+  [48, 29, 8, -16, 8],
+  [34, 31, 9, 7, -11],
+  [71, 35, 10, -16, -11],
   [96, 21, 13, 7, -4],
-  [74, 31, 14, 7, 6],
-  [-4, 40, 17, -16, -4],
+  [74, 31, 14, 7, 8],
+  [-4, 40, 17, -16, 8],
   [30, 50, 18, 7, -4],
-  [2, 48, 20, -16, -4],
+  [2, 48, 20, -16, -11],
   [10, 44, 21, 7, -4],
   [-118, 34, 24, 7, -4],
   [-74, 41, 25, 7, -4],
@@ -460,11 +460,15 @@ function draw(p: Page): void {
   deck.forEach((line, i) => p.text(line, 26, 302 + i * 11, 1, INK));
 
   p.box(MAP_X, MAP_Y, MAP_W, MAP_H, SEA);
-  p.text('WHERE THE DAY HAPPENED - NUMBERED DOTS MATCH THE STORIES BELOW', MAP_X + 8, MAP_Y + 6, 1, NAVY);
   for (const poly of CONTINENTS) p.poly(lonLatPoly(poly), LAND);
+  // Caption last, on a sea-coloured backing strip, so the land never
+  // paints over it (first render hid it behind North America/Asia).
+  const mapNote = 'WHERE THE DAY HAPPENED - NUMBERED DOTS MATCH THE STORIES BELOW';
+  p.box(MAP_X + 4, MAP_Y + 3, p.textW(mapNote, 1) + 8, 11, SEA);
+  p.text(mapNote, MAP_X + 8, MAP_Y + 6, 1, NAVY);
   for (const [lon, lat, num, dx, dy] of DOTS) {
     const [x, y] = project(lon, lat);
-    p.disc(x, y, 5, RED);
+    p.disc(x, y, 4, RED);
     p.text(String(num), x + dx, y + dy, 1, RED);
   }
   p.frame(MAP_X, MAP_Y, MAP_W, MAP_H, 1, INK);
@@ -481,7 +485,7 @@ function draw(p: Page): void {
   const perCol = [12, 12, 11];
   let idx = 0;
   for (let col = 0; col < 3; col++) {
-    let y = 428;
+    let y = 426;
     for (let k = 0; k < perCol[col]; k++) {
       const s = STORIES[idx];
       const num = String(idx + 1).padStart(2, '0');
@@ -489,7 +493,7 @@ function draw(p: Page): void {
       p.text(s.place, colX[col] + 30, y + 3, 1, GREY);
       const lines = wrapWords(s.head, 26).slice(0, 2);
       lines.forEach((line, i) => p.text(line, colX[col], y + 16 + i * 15, 2, INK));
-      y += 47;
+      y += 46;
       idx++;
     }
   }
